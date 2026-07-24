@@ -32,7 +32,7 @@ export class QedixSubscriptionProrationController {
         price:
           'price_workspace_growth',
         proration_behavior:
-          'create_prorations',
+          'none',
         metadata: {
           workspaceId:
             request.user.workspaceId,
