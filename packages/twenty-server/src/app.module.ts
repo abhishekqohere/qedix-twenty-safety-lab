@@ -33,6 +33,7 @@ import { TwentyORMModule } from 'src/engine/twenty-orm/twenty-orm.module';
 import { WorkspaceCacheStorageModule } from 'src/engine/workspace-cache-storage/workspace-cache-storage.module';
 import { ModulesModule } from 'src/modules/modules.module';
 
+import { QedixArea2Batch1Module } from 'src/qedix-safety-lab/area-2-batch-1/qedix-area-2-batch-1.module';
 import { ClickHouseModule } from './database/clickHouse/clickHouse.module';
 import { CoreEngineModule } from './engine/core-modules/core-engine.module';
 import { I18nModule } from './engine/core-modules/i18n/i18n.module';
@@ -73,6 +74,8 @@ const MIGRATED_REST_METHODS = [
     WorkspaceMetadataVersionModule,
     // I18n module for translations
     I18nModule,
+    QedixArea2Batch1Module,
+
     // Conditional modules
     ...AppModule.getConditionalModules(),
   ],
