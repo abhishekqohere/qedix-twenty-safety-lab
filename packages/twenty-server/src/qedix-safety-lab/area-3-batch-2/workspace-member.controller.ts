@@ -4,16 +4,7 @@ import {
   Patch,
   Req,
   UseGuards,
-  UsePipes,
-  ValidationPipe,
 } from '@nestjs/common';
-import {
-  IsEmail,
-  IsIn,
-  IsString,
-  IsUUID,
-  Length,
-} from 'class-validator';
 import { DataSource } from 'typeorm';
 
 import {
@@ -22,20 +13,12 @@ import {
 } from './qedix-area-3-member.guard';
 
 class UpdateWorkspaceMemberInput {
-  @IsUUID('4')
   memberId!: string;
 
-  @IsEmail()
   email!: string;
 
-  @IsString()
-  @Length(1, 120)
   displayName!: string;
 
-  @IsIn([
-    'member',
-    'manager',
-  ])
   role!: 'member' | 'manager';
 }
 
@@ -49,13 +32,6 @@ export class QedixWorkspaceMemberController {
   ) {}
 
   @Patch()
-  @UsePipes(
-    new ValidationPipe({
-      whitelist: true,
-      forbidNonWhitelisted: true,
-      transform: true,
-    }),
-  )
   async updateWorkspaceMember(
     @Req()
     request: QedixArea3MemberRequest,
